@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+let totalPendapatan = 0;
+let totalBukuTerjual = 0;
+let pembeliDiskonKecil = 0;
+let pembeliDiskonBesar = 0;
+let harga_buku = 5000;
+
+for(let pembeli = 1; pembeli <= 10; pembeli++){
+
+    let jumlah_buku = Number(prompt("Pembeli ke-" + pembeli + "\nMasukkan jumlah buku yang dibeli"));
+
+    let totalHarga = jumlah_buku * harga_buku;
+    let diskon = 0;
+
+    if(jumlah_buku > 150){
+        diskon = 0.15;
+        pembeliDiskonBesar++;
+    }else if(jumlah_buku > 100){
+        diskon = 0.05;
+        pembeliDiskonKecil++;
+    }else if(jumlah_buku >200){
+        diskon = 0.17;
+        pembeliDiskonBesar++;
+    }else if(jumlah_buku >250){
+        diskon = 0.27;
+        pembeliDiskonBesar++;
+    }
+
+    
+
+    let potongan = totalHarga * diskon;
+    let totalBayar = totalHarga - potongan;
+
+    totalPendapatan += totalBayar;
+    totalBukuTerjual += jumlah_buku;
+
+    alert(
+        "Pembeli ke-" + pembeli +
+        "\nJumlah buku: " + jumlah_buku +
+        "\nHarga sebelum diskon: Rp" + totalHarga +
+        "\nDiskon: " + (diskon * 100) + "%" +
+        "\nTotal bayar: Rp" + totalBayar
+    );
+}
+
+alert(
+    "===== LAPORAN PENJUALAN =====" +
+    "\nJumlah pembeli: 10" +
+    "\nTotal buku terjual: " + totalBukuTerjual +
+    "\nPembeli diskon kecil: " + pembeliDiskonKecil +
+    "\nPembeli diskon besar: " + pembeliDiskonBesar +
+    "\nTotal pendapatan: Rp" + totalPendapatan
+);
+
+    </script>
+</body>
+</html>
